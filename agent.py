@@ -12,12 +12,7 @@ class Agent:
     def __init__(self, instructions:str, model:str="gpt-5.4-mini"):
 
         # Initialize the LLM
-        llm = ChatOpenAI(
-            model=model,
-            temperature=0.0
-
-
-        )
+        llm = ChatOpenAI(model=model, temperature=0.0 )
 
         # Create the Energy Advisor agent
         self.graph = create_react_agent(

@@ -26,14 +26,14 @@ ecohome_starter/
 │   └── documents/
 │       ├── tip_device_best_practices.txt
 │       └── tip_energy_savings.txt
-├── agent.py                   # Main Energy Advisor agent
-├── tools.py                   # Agent tools (weather, pricing, database, RAG)
-├── requirements.txt           # Python dependencies
-├── 01_db_setup.ipynb         # Database setup and sample data
-├── 02_rag_setup.ipynb        # RAG pipeline setup
-├── 03_agent_evaluation.ipynb # Agent testing and evaluation
-├── 04_agent_run.ipynb        # Running the agent with examples
-└── README.md                  # This file
+├── agent.py                    # Main Energy Advisor agent
+├── tools.py                    # Agent tools (weather, pricing, database, RAG)
+├── requirements.txt            # Python dependencies
+├── 01_db_setup.py              # Database setup and sample data
+├── 02_rag_setup.py             # RAG pipeline setup
+├── 03_agent_evaluation.py      # Agent testing and evaluation
+├── 04_agent_run.py             # Running the agent with examples
+└── README.md                   # This file
 ```
 
 ## Setup Instructions
@@ -49,7 +49,6 @@ pip install -r requirements.txt
 Create a `.env` file with your API keys:
 
 ```bash
-VOCAREUM_API_KEY=your_vocareum_api_key_here
 OPENAI_API_KEY=your_openai_api_key_here
 ```
 
@@ -57,10 +56,10 @@ OPENAI_API_KEY=your_openai_api_key_here
 
 Execute the notebooks in order:
 
-1. **01_db_setup.ipynb** - Set up the database and populate with sample data
-2. **02_rag_setup.ipynb** - Configure the RAG pipeline for energy tips
-3. **03_agent_evaluation.ipynb** - Test and evaluate the agent
-4. **04_agent_run.ipynb** - Run the agent with example scenarios
+1. **01_db_setup.py** - Set up the database and populate with sample data
+2. **02_rag_setup.py** - Configure the RAG pipeline for energy tips
+3. **03_agent_evaluation.py** - Test and evaluate the agent
+4. **04_agent_run.py** - Run the agent with example scenarios
 
 ## Agent Capabilities
 
@@ -144,3 +143,36 @@ This is a learning project. Feel free to:
 - Enhance the RAG pipeline
 - Add more sophisticated optimization algorithms
 
+
+### Results
+```
+- 📊 Agent Evaluation Results
+  - The EcoHome Agent underwent an automated evaluation using an LLM-as-a-judge approach. 
+  - The evaluation tested the agent's ability to answer complex home energy management questions, correctly utilize its tools (RAG database, weather, electricity prices, solar generation), and provide accurate, context-aware recommendations.
+
+- 🏆 Overall Performance Metrics
+  - Total Tests Run: 11
+  - Execution Failures: 0 (100% System Stability)
+  - Average Response Quality: 9.5 / 10
+  - Average Tool Accuracy: 100%
+
+
+- 🧪 Test Categories Covered
+  - The agent was successfully evaluated across several real-world scenarios, including:
+    - EV Charging Optimization: Balancing overnight cost-savings vs. daytime solar generation.
+    - Thermostat Management: AC settings during summer heatwaves and programmable setbacks for winter.
+    - Appliance Scheduling: Identifying off-peak hours for dishwashers and dryers.
+    - Solar Maximization: Aligning pool pumps and high-energy appliances with peak solar irradiance.
+    - Cost Calculations: Comparing peak vs. off-peak utility rates and LED upgrade savings.
+
+- 💡 Key Insights & Strengths
+  - Flawless Tool Usage (100%): The agent correctly identified and triggered the necessary tools for every scenario. 
+  - It frequently combined tools (e.g., get_weather_forecast + get_electricity_prices + search_energy_tips) to provide highly contextualized answers. 
+  - Actionable Recommendations: The agent consistently provided clear, actionable schedules (e.g., "Charge between 11:00 PM and 5:00 AM" or "Run the pool pump from 10:00 AM to 3:00 PM"). 
+  - Context Awareness: The agent successfully adapted its advice based on the provided geographic context (San Francisco, CA) and external factors like real-time utility rates and weather conditions.
+
+- 📈 Areas for Improvement
+  - While the agent performed exceptionally well (lowest score: 8/10), the evaluation identified a few minor areas for refinement:
+  - Numerical Specificity: In general cost-saving queries (like upgrading to LED bulbs), the agent provided great conceptual advice but could improve by offering specific numerical estimates or formulas.
+  - Conciseness: In some cases, the agent's responses were highly detailed, but could be slightly more concise to deliver the primary recommendation faster.
+```

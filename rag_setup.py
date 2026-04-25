@@ -29,7 +29,7 @@ from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
 """
 if __name__ == "__main__":
-    print(f"how call apis using langgraph")
+    print(f"rag setup")
     load_dotenv()
 
     # 2. Load and Process Documents
